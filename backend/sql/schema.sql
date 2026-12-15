@@ -1,29 +1,35 @@
-CREATE TABLE IF NOT EXISTS books (
+CREATE TABLE members (
+    member_id         SERIAL PRIMARY KEY,
+    full_name         VARCHAR(120) NOT NULL,
+    email             VARCHAR(150) UNIQUE NOT NULL,
+    password_hash     VARCHAR(255) NOT NULL,
+    member_type       VARCHAR(10)  NOT NULL CHECK (member_type IN ('STUDENT','TEACHER')),
+    class_name        VARCHAR(20),
+    max_books_allowed INT NOT NULL DEFAULT 2,
+    is_active         BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+    CONSTRAINT chk_student_has_class
+        CHECK (member_type = 'TEACHER' OR class_name IS NOT NULL)
+);
+
+CREATE TABLE books (
     book_id     SERIAL PRIMARY KEY,
     isbn        VARCHAR(20) UNIQUE,
-    title       VARCHAR(255) NOT NULL,
-    author      VARCHAR(255) NOT NULL,
+    title       VARCHAR(200) NOT NULL,
+    author      VARCHAR(150) NOT NULL,
     category    VARCHAR(50),
     created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE TABLE IF NOT EXISTS book_copies (
+CREATE TABLE book_copies (
     copy_id     SERIAL PRIMARY KEY,
     book_id     INT NOT NULL REFERENCES books(book_id) ON DELETE CASCADE,
     barcode     VARCHAR(30) UNIQUE NOT NULL,
     status      VARCHAR(15) NOT NULL DEFAULT 'AVAILABLE'
-                CHECK (status IN ('AVAILABLE', 'LOANED', 'LOST', 'DAMAGED'))
+                CHECK (status IN ('AVAILABLE','LOANED','LOST','DAMAGED'))
 );
 
-CREATE TABLE IF NOT EXISTS members (
-    member_id   SERIAL PRIMARY KEY,
-    member_code VARCHAR(50) NOT NULL UNIQUE,
-    full_name   VARCHAR(150) NOT NULL,
-    member_type VARCHAR(20) NOT NULL DEFAULT 'student',
-    status      VARCHAR(20) NOT NULL DEFAULT 'active'
-);
-
-CREATE TABLE IF NOT EXISTS loans (
+CREATE TABLE loans (
     loan_id     SERIAL PRIMARY KEY,
     copy_id     INT NOT NULL REFERENCES book_copies(copy_id),
     member_id   INT NOT NULL REFERENCES members(member_id),
@@ -33,13 +39,5 @@ CREATE TABLE IF NOT EXISTS loans (
     CONSTRAINT chk_due_after_borrow CHECK (due_at > borrowed_at)
 );
 
-CREATE TABLE IF NOT EXISTS fines (
-    fine_id     SERIAL PRIMARY KEY,
-    loan_id     INT NOT NULL UNIQUE REFERENCES loans(loan_id),
-    amount      NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
-    paid        BOOLEAN NOT NULL DEFAULT FALSE,
-    paid_at     TIMESTAMPTZ
-);
-
-CREATE INDEX IF NOT EXISTS idx_loans_member ON loans(member_id);
-CREATE INDEX IF NOT EXISTS idx_loans_active ON loans(copy_id) WHERE returned_at IS NULL;
+CREATE INDEX idx_loans_member ON loans(member_id);
+CREATE INDEX idx_loans_active ON loans(copy_id) WHERE returned_at IS NULL;
