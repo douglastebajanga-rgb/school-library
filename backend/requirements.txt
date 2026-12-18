@@ -241,7 +241,7 @@ faraday-cli==2.2.2
 faraday_agent_parameters_types==1.9.1
 faraday_plugins==1.30.0
 faradaysec==5.25.0
-fastapi==0.162.4
+fastapi==0.165.0
 fastjsonschema==2.22.1
 fastmcp==2.13.1
 feedparser==6.0.12
@@ -519,6 +519,7 @@ paramiko==5.0.0
 paramspider==0.1.0
 parso==0.8.7
 partd==1.4.2
+passlib==1.9.6
 passwordmeter==0.1.8
 Paste==3.10.1
 PasteDeploy==3.1.0
@@ -692,6 +693,7 @@ python-gitlab==8.0.0
 python-gnupg==0.5.6
 python-gvm==27.7.0
 python-jenkins==1.8.2
+python-jose==3.5.0
 python-json-logger==3.3.0
 python-ldap==3.4.8
 python-libnmap==0.7.3
