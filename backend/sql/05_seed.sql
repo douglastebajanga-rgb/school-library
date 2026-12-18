@@ -1,8 +1,8 @@
 -- Password for all seed users is "password123" (bcrypt hash)
 INSERT INTO members (full_name, email, password_hash, member_type, class_name, max_books_allowed) VALUES
-('Alice Student', 'alice@school.edu', '$2b$12$abcdefghijklmnopqrstuv', 'STUDENT', '10A', 2),
-('Bob Student',   'bob@school.edu',   '$2b$12$abcdefghijklmnopqrstuv', 'STUDENT', '10B', 2),
-('Ms. Carol',     'carol@school.edu', '$2b$12$abcdefghijklmnopqrstuv', 'TEACHER', NULL, 5);
+('Alice Student', 'alice@school.edu', '$2b$12$HuSOns1Luyk10FljQvIYQedtHQ0A5X4xOPZ5vbNmXfre42u3tVLAO', 'STUDENT', '10A', 2),
+('Bob Student',   'bob@school.edu',   '$2b$12$HuSOns1Luyk10FljQvIYQedtHQ0A5X4xOPZ5vbNmXfre42u3tVLAO', 'STUDENT', '10B', 2),
+('Ms. Carol',     'carol@school.edu', '$2b$12$HuSOns1Luyk10FljQvIYQedtHQ0A5X4xOPZ5vbNmXfre42u3tVLAO', 'TEACHER', NULL, 5);
 
 INSERT INTO books (isbn, title, author, category) VALUES
 ('978-0439708180', 'Harry Potter and the Sorcerer''s Stone', 'J.K. Rowling', 'Fantasy'),
